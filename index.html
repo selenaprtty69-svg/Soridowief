@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Whispers of the Ancestors</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color: white;
+  }
+  header {
+    text-align: center;
+    padding: 35px;
+    font-size: 32px;
+    font-weight: bold;
+    background: rgba(0,0,0,0.5);
+  }
+  header small {
+    display: block;
+    font-size: 16px;
+    font-weight: normal;
+    color: #f1c40f;
+    margin-top: 5px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background: #111;
+  }
+  nav button {
+    background: #1f3b70;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  nav button:hover {
+    background: #2c5aa0;
+  }
+  section {
+    display: none;
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  .active {
+    display: block;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f1c40f;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+  }
+  .card:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.1);
+  }
+  .info {
+    display: none;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #fffacd;
+  }
+  .search {
+    display: block;
+    margin: auto;
+    padding: 10px;
+    width: 60%;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.05);
+    color: white;
+  }
+  .quiz {
+    text-align: center;
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 12px;
+  }
+  button.quiz-btn {
+    margin: 5px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #1f3b70;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  button.quiz-btn:hover { background: #2c5aa0; }
+  .timeline {
+    border-left: 3px solid #f1c40f;
+    padding-left: 20px;
+  }
+  .timeline div { margin-bottom: 20px; }
+  footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+    background: rgba(0,0,0,0.3);
+  }
+  img.herb-img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+🌿 WHISPERS OF THE ANCESTORS
+<small>Exploring Traditional Healing Knowledge & Cultural Respect</small>
+</header>
+
+<nav>
+<button onclick="showSection('herbs')">Herbal Library</button>
+<button onclick="showSection('myths')">Myths vs Facts</button>
+<button onclick="showSection('hut')">Healing Hut</button>
+<button onclick="showSection('stories')">Healer Stories</button>
+<button onclick="showSection('timeline')">Timeline</button>
+<button onclick="showSection('quiz')">Awareness Quiz</button>
+</nav>
+
+<section id="herbs" class="active">
+<h2>🌿 Herbal Knowledge Library</h2>
+<input class="search" id="searchBar" placeholder="Search herbal plants..." onkeyup="searchHerbs()">
+<div class="grid" id="herbGrid"></div>
+</section>
+
+<section id="myths">
+<h2>🧠 Myths vs Facts</h2>
+<div class="grid" id="mythGrid"></div>
+</section>
+
+<section id="hut">
+<h2>🏠 Virtual Healing Hut</h2>
+<div class="grid" id="hutGrid"></div>
+</section>
+
+<section id="stories">
+<h2>📜 Stories of Traditional Healers</h2>
+<div class="grid" id="storiesGrid"></div>
+</section>
+
+<section id="timeline">
+<h2>🕰 Timeline of Traditional Healing</h2>
+<div class="timeline" id="timelineGrid"></div>
+</section>
+
+<section id="quiz">
+<h2>📊 Awareness Quiz</h2>
+<div style="text-align:center; margin-bottom:20px;">
+<button class="quiz-btn" onclick="chooseQuiz('tf')">True or False</button>
+<button class="quiz-btn" onclick="chooseQuiz('mc')">Multiple Choice</button>
+</div>
+<div class="quiz">
+<p id="questionText"></p>
+<div id="quizButtons"></div>
+<p id="quizResult"></p>
+</div>
+</section>
+
+<footer>Promoting cultural respect • Preserving indigenous knowledge</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(sec=>sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function toggle(card){
+  let info = card.querySelector('.info');
+  if(info) info.style.display = info.style.display==='block' ? 'none' : 'block';
+}
+</script>
+<script>
+// ===== HERBAL DATA =====
+const herbs = [
+  {name:'Lagundi', info:'Used for cough, asthma, fever.', image:'/image/lagundi.jpg'},
+  {name:'Malunggay', info:'Boosts immunity and nutrition.', image:'/image/malunggay.jpg'},
+  {name:'Turmeric', info:'Anti-inflammatory, heals wounds.', image:'/image/turmeric.jpg'},
+  {name:'Ginger', info:'Digestive aid, nausea relief.', image:'/image/ginger.jpg'},
+  {name:'Guava Leaves', info:'Treats diarrhea, cleans wounds.', image:'/image/guava leaves.jpg'},
+  {name:'Oregano', info:'Cough and throat problems.', image:'/image/oregano.jpg'},
+  {name:'Sambong', info:'Kidney stones, urinary infections.', image:'/image/sambong.jpg'},
+  {name:'Akapulko', info:'Skin fungal infections.', image:'/image/akapulko.jpg'},
+  {name:'Tsaang Gubat', info:'Stomach pain, diarrhea.', image:'/image/tsaang gubat.jpg'},
+  {name:'Yerba Buena', info:'Headaches, arthritis relief.', image:'/image/yerba buena.jpg'},
+  {name:'Banaba', info:'Diabetes management.', image:'/image/banaba.jpg'},
+  {name:'Gotu Kola', info:'Memory, wounds, anxiety.', image:'/image/gotu kola.jpg'},
+  {name:'Bawang', info:'Heart, infection, BP.', image:'/image/bawang.jpg'},
+  {name:'Calamansi', info:'Vitamin C, colds, skin.', image:'/image/calamansi.jpg'},
+  {name:'Aloe Vera', info:'Burns, wounds, skin care.', image:'/image/aloe vera.jpg'},
+  {name:'Papaya Leaves', info:'Dengue support.', image:'/image/papaya leaves.jpg'},
+  {name:'Coconut Oil', info:'Skin, hair, wounds.', image:'/image/coconut oil.jpg'},
+  {name:'Bayabas', info:'Wound care and antiseptic.', image:'/image/bayabas.jpg'},
+  {name:'Tamarind', info:'Digestive aid, fever relief.', image:'/image/tamarind.jpg'},
+  {name:'Chamomile', info:'Calms, sleep aid.', image:'/image/chamomile.jpg'}
+];
+
+// ===== MYTHS DATA =====
+const myths = [
+  {myth:'Healers only rely on superstition', fact:'Many use herbs and passed-down knowledge.'},
+  {myth:'Traditional medicine is dangerous', fact:'Most plants are scientifically recognized.'},
+  {myth:'Healing practices are outdated', fact:'They complement modern medicine.'},
+  {myth:'Herbs cannot treat serious illnesses', fact:'Some contain compounds in modern drugs.'},
+  {myth:'Only old people use herbal medicine', fact:'All ages benefit if prepared safely.'},
+  {myth:'Traditional medicine has no scientific basis', fact:'Modern research validates many remedies.'},
+  {myth:'Healers charge too much', fact:'Many serve without payment.'},
+  {myth:'Traditional medicine cannot treat infections', fact:'Many plants have antibacterial properties.'},
+  {myth:'Healers lack education', fact:'Healers possess deep experiential knowledge.'},
+  {myth:'Herbs are weak remedies', fact:'Some herbs are as effective as modern medicine for mild conditions.'}
+];
+
+// ===== HEALING HUT DATA =====
+const huts = [
+  {name:'Herbal Basket', info:'Collect and store herbs.'},
+  {name:'Clay Jar', info:'Store oils and powders.'},
+  {name:'Incense Bowl', info:'Calms atmosphere for rituals.'},
+  {name:'Healing Table', info:'Mix and prepare remedies.'},
+  {name:'Mortar & Pestle', info:'Crush herbs for poultices.'},
+  {name:'Herbal Cabinet', info:'Organized storage of herbs.'},
+  {name:'Water Bowl', info:'Prepare decoctions and cleanses.'},
+  {name:'Tea Set', info:'Used for herbal drinks.'},
+  {name:'Ritual Mat', info:'Space for healing rituals.'},
+  {name:'Potion Bottles', info:'Small bottles for herbal liquids.'}
+];
+
+// ===== STORIES =====
+const stories = [
+  'Healers are first-line providers in rural areas.',
+  'Knowledge is passed from elders to the next generation.',
+  'Some healers help without payment.',
+  'Healers combine spiritual guidance and herbal remedies.',
+  'They preserve indigenous culture and identity.',
+  'Teach younger generations to respect nature and plants.',
+  'Healers use chants, prayers, and music in rituals.',
+  'Communities often seek healers for advice beyond physical health.',
+  'Healers maintain ecological knowledge of plant habitats.',
+  'They promote sustainable use of local herbs.'
+];
+
+// ===== TIMELINE =====
+const timeline = [
+  {era:'Ancient Times', info:'Herbal medicine and spiritual practices developed.'},
+  {era:'Pre-Colonial Era', info:'Healers served communities using plants and rituals.'},
+  {era:'Colonial Period', info:'Healers were often misunderstood.'},
+  {era:'20th Century', info:'Scientific studies documented medicinal plants.'},
+  {era:'Modern Day', info:'Recognized as complementary to modern medicine.'},
+  {era:'Future', info:'Preserving indigenous knowledge and supporting healers.'}
+];
+
+// ===== RENDER FUNCTIONS =====
+function renderHerbs(){
+  const grid = document.getElementById('herbGrid');
+  grid.innerHTML = '';
+  herbs.forEach(h=>{
+    let card = document.createElement('div'); card.className='card';
+    card.innerHTML=`<img class="herb-img" src="${h.image}" alt="${h.name}"><strong>${h.name}</strong><div class="info">${h.info}<br><em>“This plant has been used in communities for centuries.”</em></div>`;
+    card.onclick=function(){toggle(this)};
+    grid.appendChild(card);
+  });
+}
+
+function renderMyths(){
+  const grid=document.getElementById('mythGrid'); grid.innerHTML='';
+  myths.forEach(m=>{
+    let card=document.createElement('div'); card.className='card';
+    card.innerHTML=`<div style="color:#e74c3c;font-weight:bold;">❌ Myth: ${m.myth}</div><div class="info" style="color:#2ecc71;font-weight:bold;">✅ Fact: ${m.fact}</div>`;
+    card.onclick=function(){toggle(this)};
+    grid.appendChild(card);
+  });
+}
+
+function renderHuts(){
+  const grid=document.getElementById('hutGrid'); grid.innerHTML='';
+  huts.forEach(h=>{
+    let card=document.createElement('div'); card.className='card';
+    card.innerHTML=`${h.name}<div class="info">${h.info}</div>`; card.onclick=function(){toggle(this)};
+    grid.appendChild(card);
+  });
+}
+
+function renderStories(){
+  const grid=document.getElementById('storiesGrid'); grid.innerHTML='';
+  stories.forEach(s=>{
+    let card=document.createElement('div'); card.className='card';
+    card.innerText = s;
+    grid.appendChild(card);
+  });
+}
+
+function renderTimeline(){
+  const tgrid = document.getElementById('timelineGrid'); tgrid.innerHTML='';
+  timeline.forEach(t=>{
+    let div = document.createElement('div');
+    div.innerHTML=`<strong>${t.era}</strong><br>${t.info}`;
+    tgrid.appendChild(div);
+  });
+}
+
+// ===== SEARCH HERBS =====
+function searchHerbs(){
+  let input=document.getElementById('searchBar').value.toLowerCase();
+  document.querySelectorAll('#herbGrid .card').forEach(card=>{
+    let text=card.innerText.toLowerCase();
+    card.style.display = text.includes(input)?'block':'none';
+  });
+}
+
+// ===== QUIZ SYSTEM =====
+let tfQuiz=[
+  {q:'Traditional healers face discrimination in modern society.', options:['True','False'], a:'True'},
+  {q:'Herbal medicine has no scientific basis.', options:['True','False'], a:'False'},
+  {q:'Misunderstanding traditional healing can lead to unfair treatment.', options:['True','False'], a:'True'},
+  {q:'All herbal practices are illegal.', options:['True','False'], a:'False'},
+  {q:'Elderly healers are often respected.', options:['True','False'], a:'True'},
+  {q:'Healers never charge for services.', options:['True','False'], a:'False'},
+  {q:'Herbs can support modern medicine.', options:['True','False'], a:'True'},
+  {q:'Communities discriminate against indigenous knowledge.', options:['True','False'], a:'True'},
+  {q:'Traditional healing is only superstition.', options:['True','False'], a:'False'},
+  {q:'Respecting healers promotes cultural preservation.', options:['True','False'], a:'True'},
+  {q:'Discrimination can limit healer opportunities.', options:['True','False'], a:'True'},
+  {q:'All herbs are universally recognized.', options:['True','False'], a:'False'},
+  {q:'Healers are community leaders.', options:['True','False'], a:'True'},
+  {q:'Modern medicine always replaces herbal medicine.', options:['True','False'], a:'False'},
+  {q:'Herbal knowledge is often inherited.', options:['True','False'], a:'True'},
+  {q:'Only adults can learn healing herbs.', options:['True','False'], a:'False'},
+  {q:'Ignoring indigenous knowledge can harm biodiversity.', options:['True','False'], a:'True'},
+  {q:'Herbal medicine can address minor illnesses.', options:['True','False'], a:'True'},
+  {q:'Discrimination against healers is rare.', options:['True','False'], a:'False'},
+  {q:'Healers combine spiritual and herbal practices.', options:['True','False'], a:'True'}
+];
+
+// ===== MULTIPLE CHOICE QUIZ =====
+let mcQuiz = herbs.map(h=>({name:h.name, img:h.image}));
+
+// ===== QUIZ LOGIC =====
+let currentQuiz=0, score=0, quizType='tf';
+
+function chooseQuiz(type){
+  quizType=type; currentQuiz=0; score=0; renderQuiz();
+}
+
+function renderQuiz(){
+  const qText=document.getElementById('questionText');
+  const qButtons=document.getElementById('quizButtons');
+  const qResult=document.getElementById('quizResult');
+  qResult.innerText='';
+
+  if(quizType==='tf'){
+    if(currentQuiz>=tfQuiz.length){qText.innerText=`Quiz Complete! Score: ${score}/${tfQuiz.length}`; qButtons.innerHTML=`<button class="quiz-btn" onclick="chooseQuiz('tf')">Restart</button>`; return;}
+    let q=tfQuiz[currentQuiz]; qText.innerText=q.q; qButtons.innerHTML='';
+    q.options.forEach(opt=>{
+      let b=document.createElement('button'); b.className='quiz-btn'; b.innerText=opt; b.onclick=function(){checkAnswerTF(opt)};
+      qButtons.appendChild(b);
+    });
+  } else {
+    if(currentQuiz>=mcQuiz.length){qText.innerText=`Quiz Complete! Score: ${score}/${mcQuiz.length}`; qButtons.innerHTML=`<button class="quiz-btn" onclick="chooseQuiz('mc')">Restart</button>`; return;}
+    let q = mcQuiz[currentQuiz];
+    qText.innerHTML=`<img src="${q.img}" alt="Herb" style="max-width:200px;border-radius:8px;margin-bottom:10px;"><br>Which herbal plant is this?`;
+    qButtons.innerHTML='';
+    let choices=[q.name];
+    while(choices.length<4){
+      let rand=herbs[Math.floor(Math.random()*herbs.length)].name;
+      if(!choices.includes(rand)) choices.push(rand);
+    }
+    choices.sort(()=>Math.random()-0.5);
+    choices.forEach(opt=>{
+      let b=document.createElement('button'); b.className='quiz-btn'; b.innerText=opt; b.onclick=function(){checkAnswerMC(opt)};
+      qButtons.appendChild(b);
+    });
+  }
+}
+
+function checkAnswerTF(opt){
+  const qResult=document.getElementById('quizResult');
+  let correct = tfQuiz[currentQuiz].a;
+  if(opt===correct){qResult.innerText='✅ Correct!'; score++;} else {qResult.innerText='❌ Incorrect! Correct: '+correct;}
+  setTimeout(()=>{currentQuiz++; renderQuiz();},800);
+}
+
+function checkAnswerMC(opt){
+  const qResult=document.getElementById('quizResult');
+  let correct = mcQuiz[currentQuiz].name;
+  if(opt===correct){qResult.innerText='✅ Correct!'; score++;} else {qResult.innerText='❌ Incorrect! Correct: '+correct;}
+  setTimeout(()=>{currentQuiz++; renderQuiz();},800);
+}
+
+// ===== INITIALIZE =====
+renderHerbs();
+renderMyths();
+renderHuts();
+renderStories();
+renderTimeline();
+</script>
